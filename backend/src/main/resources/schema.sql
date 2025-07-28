@@ -1,8 +1,4 @@
-DROP DATABASE IF EXISTS aimeetdb;
-CREATE DATABASE aimeetdb;
-USE aimeetdb;
-
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
   user_id BIGINT PRIMARY KEY AUTO_INCREMENT,
 
   -- provider 외래키로 변경
