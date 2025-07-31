@@ -1,9 +1,9 @@
 
-DROP DATABASE IF EXISTS aimeetdb;
-CREATE DATABASE aimeetdb;
-USE aimeetdb;
+-- DROP DATABASE IF EXISTS aimeet;
+-- CREATE DATABASE aimeet;
+-- USE aimeet;
 
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
   user_id BIGINT PRIMARY KEY AUTO_INCREMENT,
 
   -- provider 외래키로 변경
@@ -22,7 +22,7 @@ CREATE TABLE users (
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
-CREATE TABLE teams (
+CREATE TABLE IF NOT EXISTS teams (
   team_id BIGINT PRIMARY KEY AUTO_INCREMENT,
 
   name VARCHAR(100) NOT NULL COMMENT '그룹 이름',
@@ -42,7 +42,7 @@ CREATE TABLE teams (
   FOREIGN KEY (leader_id) REFERENCES users(user_id)
 );
 
-CREATE TABLE team_members (
+CREATE TABLE IF NOT EXISTS team_members (
   team_member_id BIGINT PRIMARY KEY AUTO_INCREMENT,
 
   team_id BIGINT NOT NULL,
@@ -57,7 +57,7 @@ CREATE TABLE team_members (
   UNIQUE KEY uq_team_user (team_id, user_id) -- 중복 가입 방지
 );
 
-CREATE TABLE meeting (
+CREATE TABLE IF NOT EXISTS meeting (
   meeting_id BIGINT PRIMARY KEY AUTO_INCREMENT,
 
   creator_id BIGINT NOT NULL COMMENT '회의 생성한 user_id',
@@ -76,7 +76,7 @@ CREATE TABLE meeting (
   FOREIGN KEY (creator_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
-CREATE TABLE attendance (
+CREATE TABLE IF NOT EXISTS attendance (
   attendance_id BIGINT PRIMARY KEY AUTO_INCREMENT,
   team_id BIGINT NOT NULL,
   meeting_id BIGINT NOT NULL,
@@ -89,7 +89,7 @@ CREATE TABLE attendance (
   FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
-CREATE TABLE attendance_log (
+CREATE TABLE IF NOT EXISTS attendance_log (
   log_id BIGINT PRIMARY KEY AUTO_INCREMENT,
   meeting_id BIGINT NOT NULL,
   user_id BIGINT NOT NULL,
@@ -100,7 +100,7 @@ CREATE TABLE attendance_log (
   FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
-CREATE TABLE email_notification (
+CREATE TABLE IF NOT EXISTS email_notification (
   email_notification_id BIGINT PRIMARY KEY AUTO_INCREMENT,
 
   user_id BIGINT NOT NULL,
@@ -116,7 +116,7 @@ CREATE TABLE email_notification (
   FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
-CREATE TABLE notification (
+CREATE TABLE IF NOT EXISTS notification (
   notification_id BIGINT PRIMARY KEY AUTO_INCREMENT,
 
   receiver_id BIGINT NOT NULL COMMENT '알림을 받을 사용자 ID',
@@ -142,7 +142,7 @@ CREATE TABLE notification (
   FOREIGN KEY (meeting_id) REFERENCES meeting(meeting_id) ON DELETE SET NULL
 );
 
-CREATE TABLE meeting_files (
+CREATE TABLE IF NOT EXISTS meeting_files (
   file_id BIGINT PRIMARY KEY AUTO_INCREMENT,
 
   user_id BIGINT NOT NULL COMMENT '업로드한 사용자 ID',
@@ -157,7 +157,7 @@ CREATE TABLE meeting_files (
   FOREIGN KEY (meeting_id) REFERENCES meeting(meeting_id) ON DELETE CASCADE
 );
 
-CREATE TABLE stt_logs (
+CREATE TABLE IF NOT EXISTS stt_logs (
   log_id BIGINT PRIMARY KEY AUTO_INCREMENT,
   meeting_id BIGINT NOT NULL,
   user_id BIGINT NOT NULL,
