@@ -1,7 +1,7 @@
 
--- DROP DATABASE IF EXISTS aimeetdb;
--- CREATE DATABASE aimeetdb;
--- USE aimeetdb;
+-- DROP DATABASE IF EXISTS aimeet;
+-- CREATE DATABASE aimeet;
+-- USE aimeet;
 
 CREATE TABLE IF NOT EXISTS users (
   user_id BIGINT PRIMARY KEY AUTO_INCREMENT,
