@@ -100,10 +100,11 @@ CREATE TABLE IF NOT EXISTS attendance_log (
   FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS email_notification (
+CREATE TABLE email_notification (
   email_notification_id BIGINT PRIMARY KEY AUTO_INCREMENT,
 
   user_id BIGINT NOT NULL,
+  meeting_id BIGINT NOT NULL,
 
   event_time TIMESTAMP NOT NULL COMMENT '예정된 화상회의 시간',
   notify_time TIMESTAMP NOT NULL COMMENT '알림 발송 예정 시간',
@@ -113,7 +114,8 @@ CREATE TABLE IF NOT EXISTS email_notification (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 
   -- 외래키
-  FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+  FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+  FOREIGN KEY (meeting_id) REFERENCES meeting(meeting_id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS notification (
